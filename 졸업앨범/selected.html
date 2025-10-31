@@ -1,0 +1,51 @@
+<!-- ========== selected.html ========== -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 선택함 | 6-2 선택 앱</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body { font-family:'Noto Sans KR', system-ui, -apple-system, Segoe UI, Arial; margin:0; }
+header { position: sticky; top:0; background:#fff; padding:10px 12px; border-bottom:1px solid #eee; display:flex; gap:8px; align-items:center; justify-content:space-between; }
+input, button { font: inherit; padding:8px 10px; border:1px solid #dcdcdc; border-radius:8px; }
+button.primary { background:#111; color:#fff; border-color:#111; }
+main { padding:12px; }
+.grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap:10px; }
+.card { border:1px solid #efefef; border-radius:10px; overflow:hidden; background:#fafafa; }
+.card img { width:100%; height:140px; object-fit:cover; display:block; }
+.toolbar { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.muted { color:#777; }
+.badge { background:#f2f2f2; padding:4px 8px; border-radius:999px; border:1px solid #e6e6e6; }
+</style>
+</head>
+<body>
+<header>
+<div class="toolbar">
+<strong>내 선택함</strong>
+<span class="badge">선택 <span id="pickedCount2">0</span> 장</span>
+</div>
+<div class="toolbar">
+<label>학생 번호: <input id="studentId2" placeholder="예: 01" size="6" /></label>
+<button id="btnExportCsv">CSV 내보내기</button>
+<button id="btnExportTxt">TXT 내보내기</button>
+<button id="btnClear">선택 비우기</button>
+<button id="btnBack">사진 더 고르기</button>
+</div>
+</header>
+<main>
+<div id="grid2" class="grid"></div>
+</main>
+
+
+<!-- JSZip (선택: Zip로 묶고 싶을 때 사용) -->
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+<script src="app.js"></script>
+<script>
+const FULL_PATH = 'photos/full';
+initSelected({ full: FULL_PATH });
+</script>
+</body>
+</html>
